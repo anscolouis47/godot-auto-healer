@@ -1,0 +1,2 @@
+fastmcp>=2.0
+keyring  # optional: stores the API key in the OS keychain

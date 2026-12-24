@@ -1,0 +1,333 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"</script><title>Anscolouis · Godot Auto-Healer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%20%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237a8cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234a35d6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Cpath%20d%3D%22M33%2099%20L64%2027%20L95%2099%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M42%2078%20H53%20L59%2063%20L68%2092%20L74%2078%20H86%22%20fill%3D%22none%22%20stroke%3D%22%236ff2c3%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f5f8;--pn:#fff;--fg:#1b1f27;--mu:#667085;--bd:#e2e5ec;--ac:#4f6bff;--ac2:#eef1ff;--w:#b45309;--e:#d92d20;--ok:#12805c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--pn:#171a21;--fg:#e8eaee;--mu:#98a2b3;--bd:#262b35;--ac:#7c93ff;--ac2:#1f2540;--w:#f5b85c;--e:#ff8a80;--ok:#5fd3a0}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+.app{display:grid;grid-template-columns:210px 1fr;height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}.logo .mark{width:38px;height:38px;flex:none;filter:drop-shadow(0 4px 10px rgba(74,53,214,.35))}.logo b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.1}.logo small{display:block;color:var(--mu);font-size:11px;white-space:nowrap;margin-top:2px}
+nav button{width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;color:var(--fg);cursor:pointer;font:inherit}
+nav button:hover{background:var(--ac2)}nav button.on{background:var(--ac2);color:var(--ac);font-weight:600}
+main{overflow:auto;padding:18px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.bar{display:flex;gap:8px}.bar input{flex:1}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);color:var(--fg);min-width:0}
+textarea{resize:none;flex:1}label{display:block;font-size:12px;color:var(--mu);margin:12px 0 4px}
+button.b{font:inherit;padding:9px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);color:var(--fg);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{border-color:var(--e);color:var(--e)}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px}.err{border-color:var(--e);color:var(--e)}.warn{color:var(--w)}
+.mu{color:var(--mu)}.ok{color:var(--ok)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--ac2);color:var(--ac);font-size:12px;margin:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--mu);font-weight:500;font-size:12px}th:nth-child(1){width:72px}th:nth-child(2){width:84px}th:nth-child(3){width:30%}th:nth-child(5){width:56px}
+.warning{color:var(--w)}.error{color:var(--e)}pre{white-space:pre-wrap;overflow:auto;max-height:260px;background:var(--bg);padding:10px;border-radius:8px;font-size:12px;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.stat{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:12px}.stat b{display:block;font-size:22px}
+#br{display:none}#br .i{padding:5px 8px;cursor:pointer;border-radius:6px}#br .i:hover{background:var(--ac2)}
+#v-chat{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:var(--ac);color:#fff}
+.msg.assistant{align-self:flex-start;background:var(--pn);border:1px solid var(--bd)}.msg code{background:var(--bg);padding:1px 5px;border-radius:4px}
+button,select,input,textarea{transition:border-color .15s,background .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac2)}button.b:hover{border-color:var(--ac)}button.p:hover{filter:brightness(1.08)}.card{box-shadow:0 1px 2px rgba(16,24,40,.05)}nav button.on{box-shadow:inset 3px 0 0 var(--ac)}aside::after{content:"v0.1 · by Anscolouis";margin-top:auto;color:var(--mu);font-size:11px;padding:8px}::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:8px}
+aside{min-height:0}#chats{flex:1;min-height:0;overflow:auto}#chats div{display:flex;gap:4px;padding:6px 8px;border-radius:8px;cursor:pointer}#chats div:hover,#chats div.on{background:var(--ac2)}#chats span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#chats button{border:0;background:none;color:var(--mu);cursor:pointer}
+[hidden]{display:none!important}
+.ims{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ims img{max-height:90px;max-width:160px;border-radius:8px;border:1px solid var(--bd)}#thumbs{display:flex;gap:8px;flex-wrap:wrap}#thumbs div{position:relative}#thumbs img{height:56px;border-radius:8px;border:1px solid var(--bd)}#thumbs button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:18px;height:18px;cursor:pointer;background:var(--e);color:#fff;font-size:11px;line-height:18px;padding:0}#v-chat.drag{outline:2px dashed var(--ac);outline-offset:4px}
+:root[data-theme=light]{--bg:#f4f5f8;--pn:#fff;--fg:#1b1f27;--mu:#667085;--bd:#e2e5ec;--ac:#4f6bff;--ac2:#eef1ff;--w:#b45309;--e:#d92d20;--ok:#12805c}:root[data-theme=dark]{--bg:#0f1115;--pn:#171a21;--fg:#e8eaee;--mu:#98a2b3;--bd:#262b35;--ac:#7c93ff;--ac2:#1f2540;--w:#f5b85c;--e:#ff8a80;--ok:#5fd3a0}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}nav .ic{margin-right:10px}
+.empty{margin:auto;text-align:center;color:var(--mu);max-width:42ch}.empty b{display:block;font-size:20px;color:var(--fg);margin-bottom:6px}
+.msg .acts{margin-top:8px}.msg details{margin-top:6px;font-size:12px;color:var(--mu)}
+.file{border:1px solid var(--bd);border-radius:10px;background:var(--pn);margin-bottom:8px}.file summary{cursor:pointer;padding:10px 12px;overflow-wrap:anywhere}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--bd)}.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.msg pre{position:relative;padding-right:64px}.copy{position:absolute;top:6px;right:6px;font-size:11px;padding:2px 8px;cursor:pointer}
+#in{max-height:160px}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.score>b{font-size:52px;line-height:1}
+.meter{position:relative;height:12px;border-radius:6px;background:var(--bg);margin:4px 0 12px}.meter i{display:block;height:100%;border-radius:6px;background:currentColor}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg)}
+:root{--z:1}.app{zoom:var(--z);height:calc(100vh / var(--z))}
+#monkey{display:flex;gap:12px;align-items:center}#mk{flex:none;width:121px;border:0;background:none;padding:0;cursor:pointer}
+#say{position:relative;background:var(--pn);border:2px solid var(--ac);border-radius:14px;padding:10px 14px;max-width:52ch}#say::before{content:"";position:absolute;left:-8px;top:calc(50% - 7px);border:7px solid transparent;border-left:0;border-right-color:var(--ac)}
+#mk.hop svg{animation:hop .5s 2}#mk.work #wr{animation:turn .5s infinite alternate}#wr{transform-origin:98px 96px}
+@keyframes hop{50%{transform:translateY(-9px)}}@keyframes turn{to{transform:rotate(-35deg)}}#lids{transform-origin:60px 57px;animation:blink 4s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@media(prefers-reduced-motion:reduce){#mk *{animation:none!important}}
+#chats:not(:empty)::before{content:"Recent chats";display:block;padding:10px 8px 4px;font-size:11px;color:var(--mu)}
+#snd{font-size:12px;padding:6px 10px}
+#v-doc:has(.empty){flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px}
+#v-doc:has(.empty) .empty{margin:0 auto}
+.banana{position:fixed;top:-30px;font-size:22px;pointer-events:none;z-index:50;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(300deg)}}
+</style></head><body><div class="app">
+<aside><div class="logo"><svg class="mark" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a8cff"/><stop offset="1" stop-color="#4a35d6"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#lg)"/>
+<path d="M33 99 L64 27 L95 99" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 78 H53 L59 63 L68 92 L74 78 H86" fill="none" stroke="#6ff2c3" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Anscolouis</b><small>Godot Auto-Healer</small></div></div>
+<nav><button data-v="doc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></svg>Fix Monkey</button><button data-v="audit" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>Audit</button><button data-v="fix"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/></svg>Fixes</button><button data-v="bench"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0M12 15l4-5"/></svg>Benchmark</button><button data-v="chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-v="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>Settings</button></nav><button class="b" id="nc">+ New chat</button><div id="chats"></div><button class="b" id="snd"></button></aside>
+<main>
+<div class="bar"><input id="path" placeholder="Project folder (contains project.godot)"><button class="b" id="bb">Browse…</button></div>
+<div id="recent" class="row" hidden></div>
+<div id="br" class="card"><div class="row"><b id="bp" style="flex:1;word-break:break-all"></b><button class="b" id="up">Up</button><button class="b p" id="sel">Use this folder</button></div><div id="bl"></div></div>
+
+<section class="view" id="v-doc" hidden><div id="monkey"><button id="mk" title="Poke the monkey" aria-label="Poke the monkey"><svg viewBox="0 0 132 120"><g fill="#8a5a3b"><circle cx="22" cy="62" r="16"/><circle cx="98" cy="62" r="16"/><circle cx="60" cy="62" r="39"/></g><g fill="#f0c9a0"><circle cx="22" cy="62" r="8"/><circle cx="98" cy="62" r="8"/><ellipse cx="60" cy="76" rx="29" ry="23"/><circle cx="47" cy="56" r="13"/><circle cx="73" cy="56" r="13"/></g><g id="eyes"><g id="lids" fill="#222"><circle cx="48" cy="57" r="4"/><circle cx="72" cy="57" r="4"/></g></g><path id="mouth" d="M47 82q13 9 26 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path fill="#e8622c" d="M28 38q4-30 32-30t32 30z"/><path fill="#b9461a" d="M24 36h74v8H24z"/><ellipse cx="40" cy="72" rx="6" ry="3" fill="#444" opacity=".5"/><g transform="translate(14 0)"><g id="wr" stroke="#aab4c4" stroke-width="7" fill="none" stroke-linecap="round"><path d="M98 112V88"/><path d="M90 76q0 11 8 11t8-11"/></g></g></svg></button><div id="say" aria-live="polite">Hey boss! Pick your project, then I’ll have a look under the hood.</div></div>
+<div id="undobar" class="row" hidden></div><div id="o-doc"><div class="empty"><b>Fix Monkey</b>I check your project, then we go through the problems one at a time. You see every change before it is made.<br><br><button class="b p" data-d="start">Start check-up</button></div></div></section>
+
+<section class="view" id="v-audit"><button class="b p" id="a">Run audit</button><p class="mu">Read-only. Scans textures, materials, shaders, GDScript and C++ GDExtension code.</p><div id="o-audit"></div></section>
+
+<section class="view" id="v-fix" hidden><div class="row"><label class="row"><input type="checkbox" class="fx" value="textures" checked> textures</label><label class="row"><input type="checkbox" class="fx" value="materials" checked> materials</label><label class="row"><input type="checkbox" class="fx" value="scripts" checked> scripts</label><label class="row"><input type="checkbox" class="fx" value="resize"> shrink textures over 2048px</label><label class="row"><input type="checkbox" id="dirty"> include files with uncommitted git changes</label><label class="row"><input type="checkbox" id="meas"> measure before and after (opens the game twice)</label></div>
+<div class="row"><button class="b" id="pv">1. Preview (changes nothing)</button><button class="b d" id="ap" disabled>2. Apply fixes</button><button class="b" id="rb">Undo last apply</button></div><div id="o-fix"></div></section>
+
+<section class="view" id="v-bench" hidden><div class="row"><select id="bm"><option value="0">CPU only (headless)</option><option value="1">Full run (opens the game)</option></select><label class="row">Seconds <input id="secs" type="number" min="3" max="600" value="30" style="width:90px"></label><input id="scene" placeholder="Scene (optional), e.g. res://forest.tscn" style="flex:1;min-width:160px;max-width:460px"><button class="b p" id="bn">Run benchmark</button><button class="b" id="vf">Verify project loads</button></div><p class="mu">Headless FPS is not real FPS, so use frame times there. Full run gives GPU numbers.</p><div id="o-bench"></div></section>
+
+<section class="view" id="v-chat" hidden>
+<div class="row"><select id="model" style="min-width:260px"></select><span id="ks" class="mu"></span><span class="mu" id="tok" style="margin-left:auto"></span></div>
+<div id="nokey" class="card warn" hidden>Add an API key in Settings (or start Ollama) to use the chat.</div>
+<div id="msgs"></div>
+<div class="row"><button class="b" data-q="Audit my project and tell me what matters most.">Audit it</button><button class="b" data-q="Why might my game stutter? Check the project.">Why stutter?</button><button class="b" data-q="Run a CPU benchmark and explain the numbers.">Benchmark</button></div>
+<div id="thumbs"></div>
+<div class="row"><button class="b" id="att" title="Attach a screenshot (or paste / drag one in)" aria-label="Attach a screenshot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg></button><input type="file" id="file" accept="image/*" multiple hidden><textarea id="in" rows="2" placeholder="Ask about your project… paste or drag a screenshot in (Enter to send)"></textarea><button class="b p" id="send">Send</button></div></section>
+
+<section class="view" id="v-settings" hidden><div class="card" id="mset"><b>Fix Monkey</b>
+<label class="row"><input type="checkbox" id="talkon"> Read the speech bubble aloud (the Sound button still mutes everything)</label>
+<label>Voice (Linux)</label><select id="vname"><option value="">Mix: f4 when happy, f2 otherwise</option><option>f2</option><option>f4</option><option>m1</option><option>m3</option><option>croak</option><option>whisper</option></select>
+<label>Speed (Linux)</label><input type="range" id="vspeed" min="100" max="250"><label>Pitch (Linux)</label><input type="range" id="vpitch" min="0" max="99"><br><button class="b" id="vtest">Test voice</button></div>
+<div class="card" id="cset"><b>Check-up</b><p class="mu">Choose what Fix Monkey shows. Applies from the next check-up.</p><div class="row" id="cats"></div><div class="row" id="sevs"></div></div><div class="card"><b>Godot</b>
+<label>Godot executable (for verify and benchmark)</label><input id="bin" style="width:100%" placeholder="/home/you/Applications/Godot_v4.6-stable_linux.x86_64">
+<label>Skip folders (comma-separated)</label><input id="exc" style="width:100%"><label>Theme</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Match system</option></select></div>
+<div class="card"><b>AI API keys</b> <span id="ks2" class="mu"></span>
+<p class="mu">Your key stays on this computer (system keychain when available, otherwise a private file) and is only sent to the provider you pick. Usage is billed to your own account there. Gemini, Groq and OpenRouter have free tiers; Ollama runs free on your computer.</p>
+<div class="row"><select id="prov"><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI (ChatGPT)</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option></select><input id="key" type="password" placeholder="Paste API key" style="flex:1"><button class="b p" id="ksave">Save</button><button class="b d" id="kdel">Remove</button></div><div id="kmsg" class="mu"></div></div></section>
+</main></div>
+<script>
+const T="__TOKEN__",cfg=__CFG__,$=i=>document.getElementById(i),val=i=>$(i).value.trim();
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const card=(h,c="")=>'<div class="card '+c+'">'+h+'</div>',busy=(el,m)=>el.innerHTML='<p class="mu">'+m+'</p>';
+async function call(n,x={},signal){const r=await fetch("/api/"+n,{signal,method:"POST",headers:{"X-Token":T,"Content-Type":"application/json"},body:JSON.stringify({path:val("path"),godot_bin:val("bin"),exclude:$("exc").value,...x})});const d=await r.json();
+ if(n=="fix"&&!x.dry_run&&!d.error&&!d.rollback&&d.written?.length)setUndo(d.written);if(n=="rollback"&&!d.error)setUndo(null);return d}
+const fail=(el,d)=>d.error?(el.innerHTML=card(esc(d.error),"err"),1):0;
+$("path").value=cfg.path||"";$("bin").value=cfg.godot_bin||"";$("exc").value=cfg.exclude??"addons, godot-cpp";
+setInterval(()=>call("ping").catch(()=>{}),5000);call("ping");
+function show(v){document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!="v-"+v);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="chat"||v=="settings")loadKey()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+async function browse(p){const d=await call("ls",{path:p});$("br").style.display="block";$("bp").textContent=d.path+(d.is_project?"  ✔ Godot project":"");
+ $("up").onclick=()=>browse(d.parent);$("sel").onclick=()=>{$("path").value=d.path;$("br").style.display="none";$("path").dispatchEvent(new Event("input"))};
+ $("bl").innerHTML=d.dirs.map(x=>'<div class="i" data-n="'+esc(x.name)+'">'+esc(x.name)+(x.project?' <span class="ok">● Godot project</span>':'')+'</div>').join("")||'<span class="mu">No sub-folders</span>';
+ $("bl").querySelectorAll(".i").forEach(e=>e.onclick=()=>browse(d.path.replace(/\/$/,"")+"/"+e.dataset.n))}
+$("bb").onclick=()=>browse(val("path")||"~");
+let all=[];
+let shown=[];
+function rows(){const c=$("fc").value,q=$("fs").value,by={};shown=all.filter(f=>(!c||f.category==c)&&(!q||f.severity==q));shown.forEach((f,i)=>(by[f.file]??=[]).push([f,i]));
+ $("ft").innerHTML=Object.entries(by).map(([file,list],n)=>{const count={};list.forEach(([f])=>count[f.severity]=(count[f.severity]||0)+1);
+ return '<details class="file"'+(n?'':' open')+'><summary><b>'+esc(file)+'</b> '+Object.entries(count).map(([k,v])=>'<span class="'+k+'">· '+v+' '+k+'</span>').join(" ")+'</summary>'+
+ list.map(([f,i])=>'<div class="item"><div><span class="'+f.severity+'">'+esc(f.severity)+'</span> · '+esc(f.category)+(f.line?' · line '+f.line:'')+(f.fixable?' · <span class="ok">auto-fixable</span>':'')+'<br>'+esc(f.message)+'<br><span class="mu">'+esc(f.suggestion)+'</span></div><button class="b" data-ask="'+i+'">Ask AI</button></div>').join("")+'</details>'}).join("")||'<p class="mu">Nothing here.</p>'}
+$("o-audit").onclick=e=>{const b=e.target.closest("[data-ask]");if(!b)return;const f=shown[b.dataset.ask];show("chat");
+ $("in").value="Explain this finding and how to fix it: "+f.file+(f.line?":"+f.line:"")+". "+f.message;grow();$("in").focus()};
+$("a").onclick=async()=>{const o=$("o-audit");busy(o,"Scanning…");const d=await call("audit");if(fail(o,d))return;all=d.findings;const s=d.summary;
+ o.innerHTML=card('<b>'+s.total+' findings</b> · '+s.fixable+' auto-fixable<div style="margin-top:8px">'+Object.entries(s.by_category).map(([k,v])=>'<span class="chip">'+esc(k)+' '+v+'</span>').join("")+'</div>')+
+ '<div class="row" style="margin:12px 0"><select id="fc"><option value="">all categories</option>'+Object.keys(s.by_category).map(k=>'<option>'+esc(k)+'</option>').join("")+'</select><select id="fs"><option value="">all severities</option><option>warning</option><option>info</option><option>error</option></select></div><div id="ft"></div>';
+ $("fc").onchange=$("fs").onchange=rows;rows()};
+const fixes=()=>[...document.querySelectorAll(".fx:checked")].map(e=>e.value);
+function showFix(d){const o=$("o-fix");if(fail(o,d))return;let h=card('<b>'+(d.dry_run?"Preview, nothing written":esc(d.message||"Done"))+'</b><br>'+d.files_to_change.length+' file(s): '+d.files_to_change.map(esc).join(", "));
+ (d.notes||[]).forEach(n=>h+=card(esc(n),"warn"));if(d.warning)h+=card(esc(d.warning),"warn");if(d.skipped_dirty?.length)h+=card("Skipped (uncommitted changes): "+d.skipped_dirty.map(esc).join(", "),"warn");
+ if(d.new_errors?.length)h+=card('<b>New errors</b><pre>'+esc(d.new_errors.join("\n"))+'</pre>',"err");if(d.rollback)h+=card("Rolled back "+d.rollback.restored.length+" file(s).");
+ const c=d.comparison;if(c)h+=c.error?card(esc(c.error),"warn"):card('<b>Before and after</b>'+c.rows.map(r=>'<div>'+esc(r.metric)+': '+r.before+' → '+r.after+(r.change_pct==null?'':' ('+(r.change_pct>0?'+':'')+r.change_pct+'%)')+'</div>').join("")+'<span class="mu">Lower is better. Small differences may be run-to-run noise.</span>');
+ (d.diffs||[]).forEach(x=>h+=card('<b>'+esc(x.file)+'</b><pre>'+esc(x.diff)+'</pre>'));o.innerHTML='<div style="display:grid;gap:10px">'+h+'</div>'}
+const choice=()=>JSON.stringify([val("path"),fixes(),$("dirty").checked,val("exc")]);
+let previewed="";const sync=()=>$("ap").disabled=previewed!==choice();
+$("v-fix").addEventListener("change",sync);$("path").addEventListener("input",sync);
+$("pv").onclick=async()=>{const asked=choice();previewed="";sync();busy($("o-fix"),"Working…");const d=await call("fix",{fixes:fixes(),dry_run:true,allow_dirty:$("dirty").checked});showFix(d);if(!d.error&&d.files_to_change.length)previewed=asked;sync()};
+$("ap").onclick=async()=>{sync();if($("ap").disabled)return;if(!await ask("Apply these fixes? Files are backed up and verified; regressions roll back automatically."))return;previewed="";sync();busy($("o-fix"),"Applying and verifying (can take a minute)…");showFix(await call("fix",{fixes:fixes(),dry_run:false,allow_dirty:$("dirty").checked,measure:$("meas").checked}))};
+$("rb").onclick=async()=>{if(!await ask("Restore files from the most recent backup?"))return;const o=$("o-fix"),d=await call("rollback");if(fail(o,d))return;o.innerHTML=card(esc(d.message||"Restored: "+d.restored.join(", ")))};
+$("vf").onclick=async()=>{const o=$("o-bench");busy(o,"Checking…");const d=await call("verify",{reimport:true});if(fail(o,d))return;const v=d.verification;
+ o.innerHTML=card('<b class="'+(v.ok?'ok':'error')+'">'+(v.status=="skipped"?esc(v.message):v.ok?"Project loads cleanly":"Problems found")+'</b>'+(v.errors?.length?'<pre>'+esc(v.errors.join("\n"))+'</pre>':''))};
+$("bn").onclick=async()=>{const o=$("o-bench");busy(o,"Running for the time you chose. A full run opens the game and closes it when time is up.");const d=await call("bench",{windowed:$("bm").value=="1",seconds:+val("secs")||30,scene:val("scene")});if(fail(o,d))return;
+ if(!d.ok){o.innerHTML=card(esc(d.error||"Benchmark failed")+'<pre>'+esc(d.output_tail||"")+'</pre>',"err");return}
+ const f=d.frame_ms,m=d.monitors||{},g=(k,x="avg")=>m[k]?m[k][x].toFixed(1):"–",pv=d.previous,
+ st=(l,v,s)=>'<div class="stat"><span class="mu">'+l+'</span><b>'+v+'</b>'+(s?'<span class="mu">'+s+'</span>':'')+'</div>';
+ o.innerHTML=diagnosis(d)+'<details><summary class="b" style="cursor:pointer;padding:8px 0">Show details</summary>'+card('<b>'+(d.headless?"CPU-only run (no GPU rendering)":"Full run, "+esc(d.renderer))+'</b> · Godot '+esc(d.godot)+' · '+esc(d.scene)+' · loaded in '+d.load_ms.toFixed(0)+' ms')+'<div class="stats" style="margin-top:10px">'+
+ st("FPS (avg)",d.fps_avg.toFixed(1),pv&&pv.fps_avg?"last run "+pv.fps_avg.toFixed(1):"")+st("Frame p95",f.p95.toFixed(1)+" ms",pv&&pv.p95?"last run "+pv.p95.toFixed(1):"")+st("Frame p99",f.p99.toFixed(1)+" ms")+st("Worst frame",f.max.toFixed(1)+" ms")+
+ st("Hitches",d.hitches,"of "+d.frames+" frames")+st("Script/process",g("process_ms")+" ms")+st("Physics",g("physics_ms")+" ms")+st("Nodes",g("nodes","max"),"orphans "+g("orphan_nodes","max"))+
+ (d.headless?"":st("Draw calls",g("draw_calls"))+st("VRAM",g("vram_mb")+" MB"))+'</div>'+heavy(d.heavy)+'</details>'+(d.engine_errors?.length?card('<pre>'+esc(d.engine_errors.join("\n"))+'</pre>',"err"):"")};
+$("o-bench").onclick=e=>{const a=e.target.closest("[data-ask]"),s=e.target.closest("[data-share]");
+ if(a){show("chat");$("in").value=asks[a.dataset.ask];grow();$("in").focus()}
+ if(s){const t=document.createElement("textarea");t.value=report;document.body.appendChild(t);t.select();s.textContent=document.execCommand("copy")?"Copied":"Could not copy";t.remove()}};
+function heavy(h){if(!h)return "";const list=(title,items,line)=>items?.length?card('<b>'+title+'</b>'+items.map(x=>'<div class="item"><div>'+line(x)+'</div></div>').join("")):"";
+ const obj=x=>'<span title="'+esc(x.example+"\n"+x.name)+'">'+esc(nice(x.example))+'</span>'+'<br><span class="mu">'+x.draws+' draw calls (estimate) · '+x.triangles.toLocaleString()+' triangles · '+x.count+' copies</span>';
+ return '<div style="display:grid;gap:10px;margin-top:10px">'+list("Most draw calls",h.objects,obj)+list("Most triangles",h.triangles,obj)+
+ list("Largest textures",h.textures,x=>esc(x.name)+'<br><span class="mu">'+x.mb.toFixed(1)+' MB · '+esc(x.size)+' · used by '+esc(x.used_by)+'</span>')+'</div>'}
+// ---- diagnosis: rough rules of thumb, built only from the measured numbers ----
+const tone=v=>v>=80?"ok":v>=50?"warning":"error",k=n=>n>=1000?Math.round(n/1000)+"k":String(Math.round(n));
+const nice=p=>{const s=String(p||"").split("/").filter(Boolean),name=(s.at(-1)||"mesh").replace(/(_r)?_+[A-Z]?\d+$/,""),inside=s.at(-3)||s.at(-2);return inside?name+" in "+inside:name};
+let report="",asks=[];
+function diagnosis(d){asks=[];const m=d.monitors||{},v=x=>m[x]?m[x].avg:0,frame=1000/(d.fps_avg||1),proc=v("process_ms"),phys=v("physics_ms"),out=[];
+ let h="";
+ if(!d.headless){const speed=Math.min(100,Math.round(d.fps_avg/60*100)),smooth=Math.max(0,Math.round(100-1000*d.hitches/(d.frames||1))),memory=Math.round(Math.max(0,Math.min(100,100-(v("vram_mb")-512)/15.36))),score=Math.min(speed,smooth,memory);
+  h+=card('<div class="score"><b class="'+tone(score)+'">'+score+'</b><div><b>'+(score>=80?"Healthy":score>=50?"Needs care":"Struggling")+'</b><br>'+[["Speed",speed],["Smoothness",smooth],["Video memory",memory]].map(([n,x])=>'<span class="'+tone(x)+'">'+n+' '+x+'</span>').join(" · ")+'<br><span class="mu">Out of 100, on this computer. The score is the weakest of the three, using rough limits.</span></div></div>')}
+ const top=Math.max(50,frame,proc,phys);
+ const bar=(n,x)=>n+": "+x.toFixed(1)+' ms<div class="meter '+(x>16.7?"error":"ok")+'"><i style="width:'+100*x/top+'%"></i><u style="left:'+1670/top+'%"></u></div>';
+ h+=card('<b>Frame budget</b> <span class="mu">the line marks 16.7 ms, which is 60 FPS</span><br><br>'+(d.headless?"":bar("Average frame",frame))+bar("Process",proc)+bar("Physics step",phys)+'<span class="mu">Process time covers scripts and can include rendering, so confirm with Godot’s profiler. These bars overlap and do not add up.</span>');
+ if(proc>12)out.push(["Process time is "+proc.toFixed(0)+" ms","Scripts, rendering or both.",["Open your game in the Godot editor and run it.","Open Debugger → Profiler, press Start, and sort by the slowest functions.","If scripts are small, check Visual Profiler for rendering cost."]]);
+ if(phys>8)out.push(["Physics takes "+phys.toFixed(0)+" ms per step","Something in the physics step is expensive.",["Use box, sphere or capsule shapes on moving bodies instead of triangle meshes.","Run raycasts less often.","Stop physics processing on things far from the player."]]);
+ const mesh=d.heavy?.triangles?.[0];
+ if(mesh&&mesh.triangles>200000)out.push([k(mesh.triangles)+" triangles from one mesh",nice(mesh.example)+": "+mesh.count+" copies, about "+k(mesh.triangles/mesh.count)+" each.",["Test on a copy of your project: hide it and benchmark again.","If that helps, use a model with fewer triangles.","Set a Visibility Range so distant copies are not drawn."],mesh.example]);
+ if(v("draw_calls")>1000)out.push([k(v("draw_calls"))+" draw calls per frame","Many separate things are drawn.",["Share materials between objects.","Try MultiMeshInstance3D for repeated static scenery."]]);
+ if((m.orphan_nodes?.max||0)>100)out.push([k(m.orphan_nodes.max)+" orphan nodes","Nodes exist outside the scene tree.",["Call queue_free() on nodes you no longer need.","If you pool nodes on purpose, this can be fine."]]);
+ const tex=d.heavy?.textures?.[0];if(tex&&tex.mb>16)out.push(["A texture uses "+tex.mb.toFixed(0)+" MB","Size "+tex.size+".",["Import it with VRAM Compressed.","Try a smaller size and compare how it looks."],tex.name]);
+ h+=card('<b>'+(out.length?"Look at these first":"No obvious problem in these numbers")+'</b>'+out.slice(0,3).map(([t,a,steps,path],i)=>{asks.push("My Godot benchmark shows: "+t+". "+a+(path?" ("+path+")":"")+" How do I fix it?");
+  return '<div class="item"><div title="'+esc(path||"")+'"><b>'+(i+1)+'. '+esc(t)+'</b><br><span class="mu">'+esc(a)+'</span><details><summary>How to fix</summary><ol>'+steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details></div><button class="b" data-ask="'+i+'">Ask AI</button></div>'}).join("")+'<br><button class="b" data-share>Copy report</button>');
+ report="Godot Auto-Healer report\nGodot "+d.godot+", "+(d.headless?"CPU only":d.renderer)+"\n"+(d.headless?"":"FPS "+d.fps_avg.toFixed(1)+"\n")+"Process "+proc.toFixed(1)+" ms, physics "+phys.toFixed(1)+" ms\n"+out.slice(0,3).map(([t],i)=>(i+1)+". "+t).join("\n");
+ return '<div style="display:grid;gap:10px;margin-bottom:10px">'+h+'</div>'}
+// ---- fix doctor: one problem at a time ----
+let muted=0,dq=[],di=0,dbusy=false,dlog={};
+const KINDS=["textures","materials","scripts"],same=(a,b)=>a.file==b.file&&a.category==b.category;
+const btn=(a,l,c="",off)=>'<button class="b '+c+'" data-d="'+a+'"'+(off?" disabled":"")+'>'+l+'</button>';
+const HOWTO=[[/SSIL.*does not support/,["Open the Environment resource in Godot.","Turn SSIL off. This renderer ignores it, so the game looks the same."]],
+ [/SSIL is enabled/,["Benchmark the game with SSIL on.","Open the Environment resource, turn SSIL off and benchmark again.","Keep it off if the speed gain is worth the change in looks."]],
+ [/Screen texture read/,["Count how many visible objects use this shader.","If there are many, use one shared water surface or a single full-screen pass.","Benchmark before and after."]],
+ [/texture samples/,["Find maps that can share one texture, such as roughness and ambient occlusion in separate channels.","Skip detail layers that are far from the camera.","Benchmark before and after."]],
+ [/discard/,["Check whether the cut-out effect is needed.","If only some objects need it, give the others a shader without discard."]],
+ [/on a 3D material/,["Select the texture in Godot’s FileSystem dock.","In the Import tab, set Size Limit to 1024 and press Reimport.","Look at it from normal play distance. If it looks worse, set it back to 0."]]];
+const howto=f=>{const h=HOWTO.find(([r])=>r.test(f.message));return h?'<b>How to fix</b><ol>'+h[1].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>':""};
+const fkey=f=>[val("path"),f.category,f.file,f.message].join("|");
+let ignored=[];try{ignored=JSON.parse(localStorage.getItem("ignored"))||[]}catch(e){}
+const keepIgnored=()=>{try{localStorage.setItem("ignored",JSON.stringify(ignored))}catch(e){}};
+function group(list){const out=[],by={};list.forEach(f=>{if(f.fixable)return out.push(f);const k=f.category+"|"+f.severity+"|"+f.suggestion;
+ if(by[k])by[k].all.push(f);else out.push(by[k]={...f,all:[f]})});return out}
+let recent=[];try{recent=JSON.parse(localStorage.getItem("recent"))||[]}catch(e){}
+function drawRecent(){const l=recent.filter(p=>p!=val("path"));$("recent").hidden=!l.length;$("recent").innerHTML='<span class="mu">Recent:</span>'+l.map(p=>'<button class="b" data-p="'+esc(p)+'" title="'+esc(p)+'">'+esc(p.split("/").filter(Boolean).at(-1))+'</button>').join("")}
+function remember(p){if(!p)return;recent=[p,...recent.filter(x=>x!=p)].slice(0,4);try{localStorage.setItem("recent",JSON.stringify(recent))}catch(e){}drawRecent()}
+$("recent").onclick=e=>{const p=e.target.closest("[data-p]")?.dataset.p;if(!p||dbusy)return;$("path").value=p;$("path").dispatchEvent(new Event("input"))};
+$("path").addEventListener("input",drawRecent);drawRecent();
+function win(d){const c=d.comparison,n=d.written.length;let h='<b>'+n+(n==1?" file":" files")+' changed.</b>';
+ if(!c)return h;if(c.error)return h+'<p class="warn">'+esc(c.error)+'</p>';
+ return h+'<div class="stats" style="margin-top:10px">'+c.rows.map(r=>'<div class="stat"><span class="mu">'+esc(r.metric)+'</span><b class="'+(r.change_pct<0?"ok":"")+'">'+(r.change_pct==null?r.after:(r.change_pct>0?"+":"")+r.change_pct+"%")+'</b><span class="mu">'+r.before+" → "+r.after+'</span></div>').join("")+'</div><p class="mu">Lower is better. Small differences may be run-to-run noise.</p>'}
+function undos(){try{return JSON.parse(localStorage.getItem("undo"))||{}}catch(e){return {}}}
+function drawUndo(){const f=undos()[val("path")],u=$("undobar");u.hidden=!f;u.innerHTML=f?'<button class="b" title="'+esc(f.join("\n"))+'">Undo last fix</button><span class="mu">Restores '+esc(f.slice(0,2).join(", "))+(f.length>2?" and "+(f.length-2)+" more":"")+'</span>':""}
+function setUndo(files){const a=undos();files?a[val("path")]=files:delete a[val("path")];try{localStorage.setItem("undo",JSON.stringify(a))}catch(e){}drawUndo()}
+$("path").addEventListener("input",drawUndo);drawUndo();
+$("undobar").onclick=async e=>{if(!e.target.closest("button")||dbusy)return;const f=undos()[val("path")];if(!await ask("Restore these files to how they were before the last fix? "+f.join(", ")))return;
+ dbusy=true;const d=await call("rollback").catch(()=>({error:"Lost connection to the app."}));dbusy=false;if(d.error){say("Something jammed.","oops");$("o-doc").insertAdjacentHTML("afterbegin",card(esc(d.error),"err"));return}
+ await dstart();say("Put it back how it was.","calm")};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let partied=false;
+function party(){if(partied||matchMedia("(prefers-reduced-motion:reduce)").matches)return;partied=true;
+ for(let i=0;i<14;i++){const b=document.createElement("span");b.className="banana";b.textContent="🍌";b.setAttribute("aria-hidden","true");b.style.left=Math.random()*95+"%";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}}
+async function dstart(){partied=false;const o=$("o-doc");busy(o,"Checking your project…");say("Popping the hood…","hmm","work");const d=await call("audit");if(fail(o,d)){say("Hmm, I couldn’t open the hood.","oops");o.innerHTML+=btn("start","Try again");return}
+ remember(val("path"));const rank={error:0,warning:1,info:2};dq=d.findings.filter(f=>!pref.off.includes(f.category)&&!pref.off.includes(f.severity));hidden=d.findings.length-dq.length;const n=dq.length;dq=dq.filter(f=>!ignored.includes(fkey(f)));muted=n-dq.length;dq=group(dq.sort((a,b)=>rank[a.severity]-rank[b.severity]||b.fixable-a.fixable));di=0;dlog={};draw()}
+function draw(){const o=$("o-doc"),f=dq[di];
+ if(!f){if(dq.length)party();say(dq.length?pick(["All done. Take her for a spin!","That’s the lot, boss.","Check-up done. Banana break!"]):hidden?"Nothing to show with your filters.":"Runs sweet. Nothing to fix!","happy","hop");const v=Object.values(dlog),n=x=>v.filter(y=>y==x).length;o.innerHTML=card('<b>'+(dq.length?"Check-up finished":"Nothing to treat")+'</b><p>'+n("fixed")+' fixed, '+n("skipped")+' skipped, '+(dq.length-n("fixed")-n("skipped"))+' not treated.'+(hidden?" "+hidden+" hidden by your settings.":"")+(muted?" "+muted+" ignored.":"")+'</p><div class="row">'+btn("start","Check again","p")+(muted?btn("restore","Show ignored again"):"")+(di?btn("back","Back"):"")+'</div>');return}
+ const fx=f.fixable&&KINDS.includes(f.category),done=dlog[di]=="fixed";
+ done?say("Already tightened that one.","happy"):fx?say(pick(["I’ve got a wrench for this one!","Easy one. Watch this.","I can sort that out."]),"happy","hop"):say(pick(["This one’s your call, boss.","Your hands needed here.","Have a think about this one."]),"hmm");
+ const serious=dq.filter(x=>x.severity!="info").length,many=f.all?.length>1;
+ o.innerHTML='<p><b>'+(serious?serious+(serious==1?" thing needs":" things need")+" attention.":"No errors or warnings. Just optional improvements.")+'</b></p><p class="mu">Problem '+(di+1)+' of '+dq.length+'</p><div class="meter ok"><i style="width:'+100*di/dq.length+'%"></i></div>'+
+ card('<b class="'+esc(f.severity)+'">'+(many?f.all.length+" files with the same advice":esc(f.message))+'</b>'+(many?'<ul>'+f.all.map(x=>'<li>'+esc(x.message)+'</li>').join("")+'</ul>':'<p class="mu">'+esc(f.file)+(f.line?", line "+f.line:"")+'</p>')+'<p>'+esc(f.suggestion)+'</p>'+(fx?"":howto(f))+'<p class="mu">'+(done?"Fixed.":fx?"I can fix this one. Have a look at the change first.":"This one needs your hands. Ask me if you get stuck.")+'</p><div class="row">'+
+ (fx&&!done?btn("see","Show me the fix","p"):"")+btn("ask","Explain it to me")+(many||f.file=="(project)"?"":btn("open","Open file")+btn("copy","Copy file path"))+(done?"":btn("ignore","Ignore from now on"))+btn("back","Back","",!di)+btn(done?"next":"skip",done?"Next problem":"Skip",done?"p":"")+'</div>')+'<div id="dout" style="margin-top:10px"></div>'}
+async function dfix(dry){const f=dq[di],o=$("dout"),was=di,measure=!dry&&!!$("dmeas")?.checked;dbusy=true;say(dry?"Let me look…":"Wrenching away…","hmm","work");busy(o,dry?"Working out the change…":"Applying and checking the project…");
+ const d=await call("fix",{fixes:[f.category],only:f.file,dry_run:dry,measure,allow_dirty:$("dirty").checked}).catch(()=>({error:"Lost connection to the app."}));dbusy=false;if(fail(o,d)){say("Something jammed.","oops");return}
+ if(dry){say(d.files_to_change.length?"Here’s what I’d change.":"I can’t change this one right now.",d.files_to_change.length?"calm":"oops");o.innerHTML=d.files_to_change.length?(d.diffs||[]).map(x=>card('<b>'+esc(x.file)+'</b><pre>'+esc(x.diff)+'</pre>')).join("")+card('This applies every '+esc(f.category)+' fix in this file.<br><label class="row"><input type="checkbox" id="dmeas"> Show me the difference (opens the game twice)</label><br>'+btn("apply","Apply this fix","p")):card(d.skipped_dirty.length?"This file has uncommitted git changes. Commit it, or tick “include files with uncommitted git changes” in Fixes.":"There is no automatic change for this one. Try Explain it to me.","warn");return}
+ if(d.rollback||!d.written?.length){o.innerHTML=card(esc(d.message||"Nothing changed."),"warn");say("No luck. I didn’t keep any change.","oops");return}
+ dq.forEach((x,i)=>{if(x.fixable&&same(x,f))dlog[i]="fixed"});if(di==was)draw();d.new_errors?.length||d.warning?say("Changed it, but check the note below.","hmm"):say("Fixed! Purring like new.","happy","hop");
+ $("dout").innerHTML=card(win(d)+(d.warning?'<p class="warn">'+esc(d.warning)+'</p>':"")+(d.new_errors?.length?'<pre>'+esc(d.new_errors.join("\n"))+'</pre>':"")+'<br>'+btn("undo","Undo this fix"))}
+$("o-doc").onclick=async e=>{const a=e.target.closest("[data-d]")?.dataset.d;if(!a||dbusy)return;const f=dq[di];
+ if(a=="start")return dstart();
+ if(a=="see")return dfix(true);
+ if(a=="apply")return dfix(false);
+ if(a=="ask"){show("chat");$("in").value="Explain this finding and how to fix it: "+(f.all||[f]).map(x=>x.file+(x.line?":"+x.line:"")+". "+x.message).join(" ");grow();return $("in").focus()}
+ if(a=="open"){const r=await call("open",{file:f.file}).catch(()=>({error:"Lost connection to the app."}));if(r.error)say(r.error,"oops");return}
+ if(a=="copy"){const t=document.createElement("textarea");t.value=f.file;document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();e.target.textContent=ok?"Copied":"Could not copy";return}
+ if(a=="ignore"){const items=f.all||[f];items.forEach(x=>ignored.push(fkey(x)));muted+=items.length;keepIgnored();dq.splice(di,1);const moved={};Object.entries(dlog).forEach(([i,v])=>moved[i>di?i-1:i]=v);dlog=moved;return draw()}
+ if(a=="restore"){ignored=ignored.filter(k=>!k.startsWith(val("path")+"|"));keepIgnored();return dstart()}
+ if(a=="undo"){if(!await ask("Restore the files from before this fix?"))return;dbusy=true;const d=await call("rollback");dbusy=false;if(fail($("dout"),d))return;dq.forEach((x,i)=>{if(same(x,f))delete dlog[i]});return draw()}
+ if(a=="skip")dlog[di]="skipped";
+ di+=a=="back"?-1:1;draw()};
+$("path").addEventListener("input",()=>{dq=[];di=0;dlog={};$("o-doc").innerHTML=card("Project changed. "+btn("start","Start check-up","p"))});
+// ---- the monkey ----
+const MOUTH={happy:"M45 80q15 16 30 0z",calm:"M47 82q13 9 26 0",hmm:"M49 85h22",oops:"M49 88q11-10 22 0"};
+function say(t,mood="calm",act=""){$("mouth").setAttribute("fill","none");talk(t,mood);if(mood=="happy")beep([520,780]);else if(mood=="oops")beep([300,180]);$("say").textContent=t;$("mouth").setAttribute("d",MOUTH[mood]);const m=$("mk");m.className="";void m.offsetWidth;m.className=act}
+const QUIPS=["Ook! Careful with the cap.","I only touch files after you say so.","Commit your work first. Monkey’s orders.","Got a banana? No? Then let’s fix something."];let qi=0;
+$("mk").onclick=()=>{if(!dbusy)say(QUIPS[qi++%QUIPS.length],"happy","hop")};
+let actx,sound=localStorage.getItem("sound")!="off";
+function beep(notes){if(!sound||$("v-doc").hidden)return;try{actx??=new AudioContext();actx.resume();notes.forEach((hz,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.11;o.type="triangle";o.frequency.value=hz;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.1)})}catch(e){}}
+let told=false;
+async function voice(t,mood){if(!sound||!pref.talk||$("v-doc").hidden)return false;const d=await call("speak",{text:t,mood,...vopts()}).catch(()=>({}));if(d.ok===false&&!told){told=true;$("say").textContent+=" (I have no voice here yet. On Linux, install espeak-ng.)"}return !!d.ok}
+// mouth moves while the speech program runs, or for about a reading time when silent
+const TALK=["M50 83q10-2 20 0q-10 4-20 0z","M50 82q10-5 20 0q-10 16-20 0z","M47 80q13-4 26 0q-13 22-26 0z"];
+let turn=0;
+async function talk(t,mood){const me=++turn,end=Date.now()+Math.min(6000,t.length*60),spoken=await voice(t,mood),m=$("mouth");if(me!=turn)return;
+ const rest=m.getAttribute("d");let n=0;
+ while(me==turn&&(spoken?(await call("talking").catch(()=>({}))).talking:Date.now()<end)){if(me!=turn)break;m.setAttribute("fill","#5a2a22");m.setAttribute("d",TALK[[1,0,2,0,1,2][n++%6]]);await new Promise(r=>setTimeout(r,130))}
+ if(me==turn){m.setAttribute("fill","none");m.setAttribute("d",rest)}}
+const sndLabel=()=>$("snd").textContent=sound?"Sound on":"Sound off";sndLabel();
+$("snd").onclick=()=>{sound=!sound;localStorage.setItem("sound",sound?"on":"off");sndLabel();if(sound)say("Sound on. Can you hear me, boss?","happy");else call("speak",{text:""})};
+document.addEventListener("mousemove",e=>{if($("v-doc").hidden)return;const r=$("mk").getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(4,d/20)/d;$("eyes").setAttribute("transform","translate("+x*k+" "+y*k+")")});
+// ---- monkey and check-up settings ----
+const CATS=["textures","materials","shaders","scripts","native","lighting","settings","instances"],SEVS=["error","warning","info"];
+let pref={talk:true,voice:"",speed:155,pitch:60,off:[]},hidden=0;
+try{pref={...pref,...JSON.parse(localStorage.getItem("pref"))}}catch(e){}
+const vopts=()=>({voice:pref.voice,speed:+pref.speed,pitch:+pref.pitch}),keep=()=>localStorage.setItem("pref",JSON.stringify(pref));
+const box=n=>'<label class="row"><input type="checkbox" value="'+n+'"'+(pref.off.includes(n)?"":" checked")+'> '+n+'</label>';
+$("cats").innerHTML=CATS.map(box).join("");$("sevs").innerHTML=SEVS.map(box).join("");
+$("talkon").checked=pref.talk;$("vname").value=pref.voice;$("vspeed").value=pref.speed;$("vpitch").value=pref.pitch;
+$("mset").onchange=()=>{Object.assign(pref,{talk:$("talkon").checked,voice:$("vname").value,speed:$("vspeed").value,pitch:$("vpitch").value});keep();if(!pref.talk)call("speak",{text:""})};
+$("cset").onchange=()=>{pref.off=[...$("cset").querySelectorAll("input:not(:checked)")].map(e=>e.value);keep()};
+$("vtest").onclick=async()=>{const d=await call("speak",{text:"Ook! I have got a wrench for this one.",...vopts()});$("vtest").textContent=d.ok?"Test voice":"No speech program found"};
+// ---- chat & settings ----
+let hist=[],tin=0,tout=0;
+const inline=t=>esc(t).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/^#{1,6} +(.+)$/gm,"<b>$1</b>").replace(/^( *)[*-] +/gm,"$1• ");
+const md=s=>String(s??"").split(/```[\w+-]*\n?/).map((p,i)=>i%2?'<pre><button class="copy">Copy</button><code>'+esc(p)+'</code></pre>':inline(p)).join("");
+function grow(){const t=$("in");t.style.height="auto";t.style.height=t.scrollHeight+2+"px"}
+$("msgs").onclick=e=>{const b=e.target.closest(".copy");if(!b)return;const r=document.createRange(),sel=getSelection();r.selectNodeContents(b.nextSibling);sel.removeAllRanges();sel.addRange(r);
+ b.textContent=document.execCommand("copy")?"Copied":"Press Ctrl+C"};
+$("in").oninput=grow;
+function add(role,html){$("msgs").querySelector(".empty")?.remove();const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;$("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+async function loadKey(){const d=await call("key_status");const names=Object.keys(d.providers),t=d.has_key?'<span class="ok">● keys: '+esc(names.join(", "))+'</span>':'<span class="warning">● no key</span>';$("ks").innerHTML=t;$("ks2").innerHTML=t;
+ const m=await call("models"),keep=localStorage.getItem("model");$("nokey").hidden=m.models.length>0;
+ $("model").innerHTML=[...new Set(m.models.map(x=>x.provider))].map(p=>'<optgroup label="'+esc(p)+'">'+m.models.filter(x=>x.provider==p).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("")+'</optgroup>').join("");if(keep&&[...$("model").options].some(o=>o.value==keep))$("model").value=keep}
+$("model").onchange=()=>localStorage.setItem("model",$("model").value);
+let chats=[],cur;
+try{chats=JSON.parse(localStorage.getItem("chats"))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem("chats",JSON.stringify(chats.filter(c=>c.hist.length).slice(0,30),(k,v)=>k=="images"?undefined:v))}catch(e){}};
+const title=c=>c.hist[0]?c.hist[0].content.slice(0,40):"New chat";
+function list(){$("chats").innerHTML=chats.map((c,i)=>c.hist.length?'<div data-i="'+i+'" class="'+(c==cur?"on":"")+'"><span>'+esc(title(c))+'</span><button title="Delete chat">✕</button></div>':'').join("")}
+function open_(c){cur=c;hist=c.hist;$("msgs").innerHTML="";hist.forEach(m=>add(m.role,m.role=="user"?esc(m.content)+(m.images?imgs(m.images):m.n?'<div class="mu">'+m.n+' image(s), not kept after restart</div>':""):md(m.content)));if(!hist.length)$("msgs").innerHTML='<div class="empty"><b>What should we check?</b>Ask about your project, or pick a suggestion below. Chat never changes your files.</div>';list()}
+function fresh(){let c=chats.find(x=>!x.hist.length);if(!c){c={hist:[]};chats.unshift(c)}open_(c)}
+let waiting=false;
+function friendly(e){if(e=="Stopped")return "Stopped waiting. The request may still finish in the background.";
+ if(/error 503/.test(e))return "This model is busy. Wait a moment and retry, or pick another model.";
+ if(/error 404/.test(e))return "This model is not available to you. Pick another one above.";
+ if(/error 429/.test(e))return "You have hit the rate limit or quota. Wait a bit, then retry.";
+ if(/valid API key|error 401/.test(e))return "The API key was rejected. Check it in Settings.";
+ return "The request failed."}
+async function send(t){t=(t||$("in").value).trim();if(!t&&pend.length)t="(see attached image)";if(!t||waiting)return;if(!$("model").value){add("assistant",'<span class="mu">Models are still loading. Try again in a moment.</span>');return}waiting=true;const chat=cur;$("in").value="";grow();const im=pend.splice(0);thumbs();const um={role:"user",content:t};if(im.length){um.images=im;um.n=im.length}add("user",esc(t)+imgs(im));hist.push(um);const u=$("msgs").lastChild,w=add("assistant",'<span class="mu">Thinking… <span></span></span><div class="acts"><button class="b">Stop</button></div>');
+ const ac=new AbortController(),t0=Date.now(),clock=w.querySelector("span span"),tick=setInterval(()=>clock.textContent=Math.round((Date.now()-t0)/1000)+" s",1000);w.querySelector("button").onclick=()=>ac.abort();
+ let d;try{d=await call("chat",{messages:payload(chat.hist),model:$("model").value},ac.signal)}catch(e){d={error:ac.signal.aborted?"Stopped":"Lost connection to the app."}}clearInterval(tick);waiting=false;
+ if(d.error){chat.hist.pop();list();w.innerHTML='<span class="error">'+esc(friendly(d.error))+'</span><details><summary>Details</summary>'+esc(d.error)+'</details><div class="acts"><button class="b">Retry</button></div>';
+  w.querySelector("button").onclick=()=>{if(waiting||cur!=chat)return;u.remove();w.remove();pend=[...im];send(t)};return}
+ chat.hist.push({role:"assistant",content:d.reply});save();list();w.innerHTML=(d.steps||[]).map(s=>'<span class="chip">'+esc(s.tool)+'</span>').join("")+md(d.reply);
+ tin+=d.usage.input;tout+=d.usage.output;$("tok").textContent=tin.toLocaleString()+" in / "+tout.toLocaleString()+" out tokens"}
+// ---- image attachments + in-page confirm (native windows may not show confirm()) ----
+let pend=[];
+function imgs(a){return a&&a.length?'<div class="ims">'+a.map(u=>'<img src="'+u+'">').join("")+'</div>':""}
+function payload(h){const keep=h.map((m,i)=>m.images?.length?i:-1).filter(i=>i>=0).slice(-2);return h.map((m,i)=>keep.includes(i)?{role:m.role,content:m.content,images:m.images}:{role:m.role,content:m.content})}
+function thumbs(){$("thumbs").innerHTML=pend.map((u,i)=>'<div><img src="'+u+'"><button data-i="'+i+'" title="Remove">✕</button></div>').join("")}
+$("thumbs").onclick=e=>{const b=e.target.closest("button");if(b){pend.splice(+b.dataset.i,1);thumbs()}};
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1568/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.9))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+async function addFiles(fs){for(const f of fs){if(!f.type.startsWith("image/")||pend.length>=4)continue;const u=await shrink(f);if(u)pend.push(u)}thumbs()}
+$("att").onclick=()=>$("file").click();$("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+document.addEventListener("paste",e=>{if($("v-chat").hidden)return;const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
+const vc=$("v-chat");vc.ondragover=e=>{e.preventDefault();vc.classList.add("drag")};vc.ondragleave=()=>vc.classList.remove("drag");vc.ondrop=e=>{e.preventDefault();vc.classList.remove("drag");addFiles(e.dataTransfer.files)};
+function ask(m){return new Promise(r=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99";o.innerHTML='<div class="card" style="max-width:420px"><p>'+esc(m)+'</p><div class="row" style="justify-content:flex-end"><button class="b" id="n">Cancel</button><button class="b p" id="y">OK</button></div></div>';document.body.appendChild(o);o.querySelector("#y").onclick=()=>{o.remove();r(true)};o.querySelector("#n").onclick=()=>{o.remove();r(false)}})}
+$("theme").value=localStorage.getItem("theme")||"dark";$("theme").onchange=()=>{localStorage.setItem("theme",$("theme").value);document.documentElement.dataset.theme=$("theme").value};
+$("send").onclick=()=>send();$("in").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>send(b.dataset.q));
+$("nc").onclick=()=>{show("chat");if(!waiting)fresh()};
+$("chats").onclick=async e=>{const row=e.target.closest("[data-i]");if(!row||waiting)return;const c=chats[row.dataset.i];
+ if(e.target.tagName!="BUTTON"){show("chat");return open_(c)}
+ if(!await ask("Delete this chat?"))return;chats.splice(chats.indexOf(c),1);save();c==cur?fresh():list()};
+fresh();show("doc");
+// first run: offer the projects found on this computer
+if(!val("path"))call("find").then(d=>{if(val("path")||!d.projects?.length)return;const r=$("recent");r.hidden=false;
+ r.innerHTML='<span class="mu">Found on this computer:</span>'+d.projects.map(p=>'<button class="b" data-p="'+esc(p)+'" title="'+esc(p)+'">'+esc(p.split("/").filter(Boolean).at(-1))+'</button>').join("")}).catch(()=>{});
+// Scale the whole interface with the window. 1180 x 820 is the default size (scale 1).
+function fit(){document.documentElement.style.setProperty("--z",(1+(Math.max(1,Math.min(1.6,innerWidth/1180,innerHeight/820))-1)*0.5).toFixed(2))}
+addEventListener("resize",fit);fit();
+$("ksave").onclick=async()=>{const d=await call("key_set",{key:val("key"),provider:$("prov").value});$("key").value="";$("kmsg").innerHTML=d.error?'<span class="error">'+esc(d.error)+'</span>':'<span class="ok">Saved.</span>';loadKey()};
+$("kdel").onclick=async()=>{await call("key_clear",{provider:$("prov").value});$("kmsg").textContent="Key removed.";loadKey()};
+</script><script>
+$("mset").insertAdjacentHTML("afterend",'<p><button class="b" id="reg">Register with Claude</button> <span id="regmsg"></span></p>');
+$("reg").onclick=async()=>{const d=await call("register").catch(()=>({}));$("regmsg").textContent=d.message||"Registration failed"};
+</script>
+</body></html>
