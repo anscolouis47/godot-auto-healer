@@ -1,0 +1,39 @@
+name: Build Windows
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-desktop.txt
+      - name: Collect Windows licence notices
+        run: |
+          python - <<'EOF'
+          from importlib.metadata import distributions
+          from pathlib import Path
+          out = []
+          for d in distributions():
+              m = d.metadata
+              out.append(f"\n{'='*70}\n{m['Name']} {d.version}\n")
+              out.append(f"License: {m.get('License-Expression') or m.get('License') or 'see below'}\n")
+              out += [f"{c}\n" for c in m.get_all("Classifier", []) if c.startswith("License")]
+              for f in d.files or []:
+                  if f.suffix not in (".py", ".pyc") and any(k in f.name.upper() for k in ("LICENSE", "LICENCE", "COPYING", "NOTICE")):
+                      p = Path(f.locate())
+                      if p.is_file():
+                          out.append(p.read_text(encoding="utf-8", errors="replace"))
+          Path("licenses/THIRD-PARTY.txt").write_text("".join(out), encoding="utf-8")
+          EOF
+      - run: python build.py
+      - run: cd dist && 7z a Anscolouis-windows-x86_64.zip Anscolouis
+      - run: gh release upload v0.1.0 dist/Anscolouis-windows-x86_64.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
