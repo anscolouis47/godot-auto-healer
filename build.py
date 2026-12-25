@@ -10,7 +10,7 @@ here = Path(__file__).resolve().parent
 os.chdir(here)
 args = ["dashboard.py", "--name", "Anscolouis", "--noconfirm", "--clean", "--windowed", "--onedir",
         "--collect-all", "webview", "--collect-submodules", "keyring", "--hidden-import", "corefallback", "--hidden-import", "server", "--hidden-import", "register"]
-for src, dst in (("ui.html", "."), ("bench.gd", "."), ("assets", "assets")):
+for src, dst in (("ui.html", "."), ("bench.gd", "."), ("assets", "assets"), ("licenses", "licenses")):
     args += ["--add-data", f"{here / src}{os.pathsep}{dst}"]
 if sys.platform == "win32":
     try:

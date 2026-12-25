@@ -1,5 +1,7 @@
 # Packaging the desktop app (not needed to run the MCP server)
-pywebview[qt]>=5; sys_platform == "linux"
+pywebview>=5; sys_platform == "linux"
+qtpy; sys_platform == "linux"
+PySide6; sys_platform == "linux"
 pywebview>=5; sys_platform != "linux"
 keyring
 pillow
