@@ -1,0 +1,18 @@
+name: Build AppImage
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libnss3 libasound2
+      - run: pip install -r requirements.txt -r requirements-desktop.txt
+      - run: python build.py && sh make-appimage.sh
+      - run: gh release upload v0.1.0 dist/Anscolouis-x86_64.AppImage --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
