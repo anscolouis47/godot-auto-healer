@@ -1,5 +1,24 @@
 # Anscolouis · Godot Auto-Healer
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark-bg.svg">
+    <img src="assets/logo-horizontal-light-bg.svg" alt="Anscolouis logo" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-1.png" alt="Anscolouis app screen" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-2.png" alt="Another Anscolouis app screen" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-3.png" alt="A third Anscolouis app screen" width="800">
+</p>
+
 A free desktop app that checks Godot 4 projects for performance problems and walks you through them one at a time, with a helpful monkey.
 
 ## What it does
