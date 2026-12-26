@@ -40,6 +40,10 @@ chmod +x Anscolouis-x86_64.AppImage
 
 You need Godot 4 installed to verify and benchmark projects. For the monkey’s voice, install `espeak-ng`.
 
+## Download (Windows, 64-bit, untested)
+
+Download the zip from the [Releases page](https://github.com/anscolouis47/godot-auto-healer/releases), extract it all, open the `Anscolouis` folder and run `Anscolouis.exe`. You need Godot 4 installed. Windows may show a security warning because the app is not signed.
+
 ## Run from source
 
 ```bash
